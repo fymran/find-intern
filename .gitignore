@@ -1,0 +1,19 @@
+﻿# Secrets, Environment & Local Profile
+.env
+profile.json
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Personal Documents, Resumes, Transcripts & IC Numbers (Keep private, never commit!)
+docs/
+*.pdf
+*.docx
+~$*.docx
+
+# Application Trackers, Scraped Leads & Generated Outputs
+*.xlsx
+*.csv
+generated_sli02/
+*.tmp

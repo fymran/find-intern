@@ -1,0 +1,10 @@
+[project]
+name = "find-intern"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "docx2pdf>=0.1.8",
+    "openpyxl>=3.1.5",
+    "playwright>=1.66.1",
+    "python-docx>=1.2.0",
+]
