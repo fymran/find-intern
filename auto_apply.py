@@ -705,9 +705,30 @@ def build_email_message(row, sli02_pdf_path, is_followup=False, reply_subject=No
             msg["In-Reply-To"] = in_reply_to
             msg["References"] = in_reply_to
 
+        sent_date = (row.get("Sent_Date") or "").strip()
+        cutoff = PROFILE.get("followup_cutoff_date", "2026-12-18")
+        is_recent_batch = bool(sent_date and sent_date >= cutoff)
+
         if lang == "BM":
             docs_bm = _format_doc_list(PROFILE["attachment_labels_followup_bm"])
-            body = f"""Assalamualaikum & Salam Sejahtera Pihak Pengurusan Sumber Manusia di {company},
+            if is_recent_batch:
+                body = f"""Assalamualaikum & Salam Sejahtera Pihak Pengurusan Sumber Manusia di {company},
+
+Saya {full_name}, pelajar tahun akhir {PROFILE['degree_bm']} di {PROFILE['university_full']} (CGPA: {PROFILE['cgpa']}), ingin membuat susulan ringkas berhubung permohonan latihan industri saya pada {sent_date} bagi posisi {role} serta melampirkan resume terkini ({PROFILE['resume_updated_bm']}).
+
+Sebagai makluman ringkas, saya sedia memulakan latihan industri bermula {PROFILE['start_date_bm']} bagi tempoh wajib 14 minggu ({PROFILE['start_date_bm']} - {PROFILE['end_date_14w_bm']}), dengan kelulusan pihak {PROFILE['faculty_short']} untuk melanjutkan tempoh sehingga 6 bulan penuh (sehingga {PROFILE['end_date_6m_bm']}) mengikut keperluan projek syarikat. {PROFILE['email_followup_experience_bm']}
+
+Bersama-sama e-mel ini saya sertakan semula dokumen lengkap yang dikemas kini untuk rujukan pihak Tuan/Puan:
+{docs_bm}
+
+Saya amat menghargai peluang untuk ditemu duga dan menyumbang sekiranya pihak {company} sedang menilai calon bagi pengambilan Mac 2027 (3-6 bulan). Terima kasih atas masa dan pertimbangan Tuan/Puan.
+
+Yang benar,
+{full_name}
+{phone} | {contact_email}
+"""
+            else:
+                body = f"""Assalamualaikum & Salam Sejahtera Pihak Pengurusan Sumber Manusia di {company},
 
 Saya {full_name}, pelajar tahun akhir {PROFILE['degree_bm']} di {PROFILE['university_full']} (CGPA: {PROFILE['cgpa']}), ingin membuat susulan ringkas berhubung permohonan latihan industri saya sebelum ini bagi posisi {role}.
 
@@ -726,7 +747,26 @@ Yang benar,
 """
         else:
             docs_en = _format_doc_list(PROFILE["attachment_labels_followup_en"])
-            body = f"""Dear Hiring Team at {company},
+            if is_recent_batch:
+                body = f"""Dear Hiring Team at {company},
+
+I hope you are doing well. I am writing to follow up on my internship application sent on {sent_date} for the {role} position at {company}, and to share my refreshed {PROFILE['resume_updated_en']} resume.
+
+As a quick recap, I am a final-year {PROFILE['degree_short_en']} student at {PROFILE['university_short']} (CGPA: {PROFILE['cgpa']}), available starting {PROFILE['start_date_en']} for the mandatory 14-week period ({PROFILE['start_date_en']} - {PROFILE['end_date_14w_en']}) with {PROFILE['faculty_short']} approval to extend up to 6 months (through {PROFILE['end_date_6m_en']}). {PROFILE['email_followup_experience_en']}
+
+For your convenience, I have attached my latest application package:
+{docs_en}
+
+If your team is reviewing candidates for a 3 to 6 month March 2027 intake, I would welcome the opportunity to interview and contribute. Thank you for your time and consideration.
+
+Best regards,
+
+{full_name}
+Final-Year {PROFILE['degree_short_en']}, {PROFILE['university_short']}
+{phone} | {contact_email}
+"""
+            else:
+                body = f"""Dear Hiring Team at {company},
 
 I hope you are doing well. I am writing to follow up on my earlier internship application for the {role} position at {company}, and to share two important updates regarding my availability and updated resume:
 
